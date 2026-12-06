@@ -2,7 +2,7 @@
 
 # Git in Rust
 
-A small Git written from scratch in Rust, in one file ([`src/main.rs`](src/main.rs)), about 550 lines. It stores objects in the same format as real Git, so the two can read each other's objects. It can also clone a repository from GitHub over HTTP, including unpacking the packfile and rebuilding objects stored as deltas.
+A small Git written from scratch in Rust, in about 550 lines. It stores objects in the same format as real Git, so the two can read each other's objects. It can also clone a repository from GitHub over HTTP, including unpacking the packfile and rebuilding objects stored as deltas.
 
 It was built for the CodeCrafters [Build Your Own Git](https://codecrafters.io/challenges/git) challenge.
 
@@ -29,6 +29,17 @@ Checking out tree: 0f99f9c5b83b010cfbd67870502df7b293ec0e37
 | `write-tree` | Stores the working directory as tree objects, one per folder, and prints the root tree's SHA |
 | `commit-tree <tree> [-p <parent>] -m <msg>` | Creates a commit object |
 | `clone <url> <dir>` | Downloads a repository over smart HTTP and checks out the latest commit |
+
+## Code layout
+
+| File | What's in it |
+| --- | --- |
+| [`src/main.rs`](src/main.rs) | Reads the command name and calls the matching command |
+| [`src/commands.rs`](src/commands.rs) | `init`, `cat-file`, `hash-object`, `ls-tree`, `write-tree` and `commit-tree` |
+| [`src/object.rs`](src/object.rs) | Loose objects: hashing, zlib compression, and reading from and writing to `.git/objects` |
+| [`src/pack.rs`](src/pack.rs) | Packfile parsing: object headers, variable-length sizes and delta instructions |
+| [`src/clone.rs`](src/clone.rs) | `clone`: finding the commit, fetching the pack, resolving deltas and checking out files |
+| [`src/http.rs`](src/http.rs) | The two HTTP requests used by `clone` |
 
 ## Objects
 
